@@ -9,7 +9,7 @@ MainWindow::MainWindow(QWidget *parent)
     , m_chatServer(new ChatServer(this))
 {
     ui->setupUi(this);
-    setWindowTitle("聊天室服务器 - 陈志凯");
+    setWindowTitle("聊天服务器");
 
     // 连接服务器日志信号
     connect(m_chatServer, &ChatServer::logMessage, this, &MainWindow::logMessage);

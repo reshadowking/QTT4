@@ -72,7 +72,7 @@ void MainWindow::connectedToServer()
     ui->loginButton->setEnabled(true);
     ui->stackedWidget->setCurrentWidget(ui->chatPage);
     m_chatClient->sendMessage(m_username, "login");
-    ui->roomTextEdit->append("<font color='green'>✓ 已成功连接到服务器</font>");
+    ui->roomTextEdit->append("<font color='green'>已成功连接到服务器</font>");
     ui->roomTextEdit->append("<font color='gray'>欢迎 " + m_username + " 进入聊天室</font>");
 }
 
