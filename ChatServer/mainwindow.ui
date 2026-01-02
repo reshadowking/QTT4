@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <!-- 窗口标题个性化 -->
+  <property name="windowTitle">
+   <string>✨ 聊天室服务器（8080端口）✨</string>
+  </property>
+  <!-- 全局个性化样式表 -->
+  <property name="styleSheet">
+   <string notr="true">
+/* 全局样式 */
+QMainWindow {
+    background-color: #f0f8ff; /* 淡蓝底 */
+}
+
+/* 日志面板分组框 */
+QGroupBox#groupBox {
+    font: bold 16pt "微软雅黑";
+    color: #409eff; /* 蓝色标题 */
+    border: 2px solid #c6e2ff;
+    border-radius: 15px;
+    margin-top: 10px;
+    padding-top: 20px;
+}
+QGroupBox#groupBox::title {
+    subcontrol-origin: margin;
+    left: 20px;
+    padding: 0 10px 0 10px;
+}
+
+/* 日志编辑框 */
+QPlainTextEdit#logEditor {
+    background-color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font: 14pt "微软雅黑";
+    color: #333;
+    line-height: 1.5;
+    selection-background-color: #409eff;
+}
+
+/* 启动/停止按钮 */
+QPushButton#startStopButton {
+    border-radius: 10px;
+    padding: 10px 30px;
+    font: bold 16pt "微软雅黑";
+    color: white;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #409eff, stop:1 #66b1ff);
+    border: none;
+    box-shadow: 0 6px 12px rgba(64, 158, 255, 0.2);
+}
+QPushButton#startStopButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #3399ff, stop:1 #55aaff);
+    transform: translateY(-2px);
+}
+QPushButton#startStopButton:pressed {
+    background: #2d8cf0;
+    transform: translateY(0);
+}
+/* 按钮不同状态配色（启动/停止区分）*/
+QPushButton#startStopButton[text="停止服务器"] {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #f56c6c, stop:1 #f78989);
+}
+QPushButton#startStopButton[text="停止服务器"]:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #f45454, stop:1 #f67272);
+}
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_2">
+    <item>
+     <widget class="QGroupBox" name="groupBox">
+      <!-- 日志面板标题个性化 -->
+      <property name="title">
+       <string>📜 服务器运行日志（8080端口）</string>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <item>
+        <widget class="QPlainTextEdit" name="logEditor">
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+         <!-- 日志默认提示文字 -->
+         <property name="placeholderText">
+          <string>服务器未启动，点击「启动服务器」开始监听8080端口...</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <item>
+       <spacer name="horizontalSpacer">
+        <property name="orientation">
+         <enum>Qt::Orientation::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="startStopButton">
+        <property name="text">
+         <string>🚀 启动服务器</string>
+        </property>
+        <!-- 按钮最小尺寸优化 -->
+        <property name="minimumSize">
+         <size>
+          <width>200</width>
+          <height>60</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer_2">
+        <property name="orientation">
+         <enum>Qt::Orientation::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
